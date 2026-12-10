@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LogicLab — Digital Logic Gate &amp; Truth Table Simulator | Galgotias BEEE</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- TOP INSTRUMENT HEADER -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-chip" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+          <rect x="6" y="6" width="16" height="16" rx="4" fill="#8CE62E" stroke="#0A0D14" stroke-width="2.2"/>
+          <path d="M10 2V6M14 2V6M18 2V6M10 22V26M14 22V26M18 22V26M2 10H6M2 14H6M2 18H6M22 10H26M22 14H26M22 18H26" stroke="#4CE6D3" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="14" cy="14" r="3" fill="#0A0D14"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">LOGICLAB <span class="brand-pro">PRO</span></div>
+        <div class="brand-sub">Galgotias University &middot; BEEE Lab &middot; Team G-(01)_07P1</div>
+      </div>
+    </div>
+
+    <nav class="mode-tabs" role="tablist" aria-label="Simulator Modes">
+      <button class="tab-btn active" data-tab="canvas" role="tab" aria-selected="true">
+        <span class="tab-key">1</span> Circuit Studio
+      </button>
+      <button class="tab-btn" data-tab="boolean" role="tab" aria-selected="false">
+        <span class="tab-key">2</span> Boolean &amp; K-Map
+      </button>
+      <button class="tab-btn" data-tab="iclab" role="tab" aria-selected="false">
+        <span class="tab-key">3</span> 74xx IC Lab
+      </button>
+      <button class="tab-btn" data-tab="quiz" role="tab" aria-selected="false">
+        <span class="tab-key">4</span> Viva &amp; Quiz
+      </button>
+    </nav>
+
+    <div class="top-actions">
+      <button id="themeToggle" class="icon-btn" title="Switch Dark / Daylight Lab Theme">
+        <span id="themeIcon">&#9728;</span> <span class="hide-sm">Theme</span>
+      </button>
+      <button id="teamInfoBtn" class="icon-btn accent-cyan" title="Team G-(01)_07P1 Credits">
+        Team G-01
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="workspace">
+
+    <!-- ==================== TAB 1: CIRCUIT STUDIO ==================== -->
+    <section id="tab-canvas" class="tab-panel active">
+      <!-- Preset Ribbon -->
+      <div class="preset-bar">
+        <span class="bar-label">LAB PRESETS:</span>
+        <div class="preset-pills" id="presetPills">
+          <button class="preset-btn active" data-preset="halfAdder">Half Adder</button>
+          <button class="preset-btn" data-preset="fullAdder">Full Adder</button>
+          <button class="preset-btn" data-preset="deMorgan">De Morgan Proof</button>
+          <button class="preset-btn" data-preset="universalNand">Universal NAND</button>
+          <button class="preset-btn" data-preset="mux2to1">2:1 Multiplexer</button>
+          <button class="preset-btn" data-preset="smartAlarm">Smart Home Alarm</button>
+          <button class="preset-btn" data-preset="majorityVoter">Majority Voter</button>
+        </div>
+        <div class="preset-tools">
+          <button id="btnUndo" class="action-btn" title="Undo last action (Cmd/Ctrl + Z)">&#8617; Undo</button>
+          <button id="btnAutoClock" class="action-btn yellow" title="Auto-pulse binary inputs at 1.2 Hz">&#9201; Auto-Clock</button>
+          <button id="btnAudioProbe" class="action-btn" title="Web Audio 880Hz/260Hz TTL Logic Probe">&#128266; Audio: OFF</button>
+          <button id="btnSweepTable" class="action-btn lime">&#9889; Truth Table</button>
+          <button id="btnExportPng" class="action-btn" title="Download crisp 2x schematic PNG">PNG</button>
+          <button id="btnImportJson" class="action-btn" title="Load saved .json circuit">Import JSON</button>
+          <input id="fileImportJson" type="file" accept=".json,application/json" class="hidden" />
+          <button id="btnExportJson" class="action-btn">Export JSON</button>
+          <button id="btnClearCanvas" class="action-btn danger">Clear</button>
+        </div>
+      </div>
+
+      <div class="studio-grid">
+        <!-- Left Component Dock -->
+        <aside class="dock">
+          <div class="dock-section">
+            <div class="dock-title">I / O MODULES</div>
+            <div class="dock-grid">
+              <button class="gate-add-btn io-in" data-add="INPUT">
+                <span class="g-dot lime"></span> Input Switch
+              </button>
+              <button class="gate-add-btn io-out" data-add="OUTPUT">
+                <span class="g-dot pink"></span> Output LED
+              </button>
+            </div>
+          </div>
+
+          <div class="dock-section">
+            <div class="dock-title">7 ANSI LOGIC GATES</div>
+            <div class="dock-list">
+              <button class="gate-add-btn" data-add="AND"><span class="g-tag cyan">AND</span> <span class="g-ic">IC 7408</span></button>
+              <button class="gate-add-btn" data-add="OR"><span class="g-tag yellow">OR</span> <span class="g-ic">IC 7432</span></button>
+              <button class="gate-add-btn" data-add="NOT"><span class="g-tag pink">NOT</span> <span class="g-ic">IC 7404</span></button>
+              <button class="gate-add-btn" data-add="NAND"><span class="g-tag lime">NAND</span> <span class="g-ic">IC 7400</span></button>
+              <button class="gate-add-btn" data-add="NOR"><span class="g-tag purple">NOR</span> <span class="g-ic">IC 7402</span></button>
+              <button class="gate-add-btn" data-add="XOR"><span class="g-tag teal">XOR</span> <span class="g-ic">IC 7486</span></button>
+              <button class="gate-add-btn" data-add="XNOR"><span class="g-tag amber">XNOR</span> <span class="g-ic">IC 74266</span></button>
+            </div>
+          </div>
+
+          <div class="dock-tip">
+            <strong>Quick Controls:</strong><br/>
+            &bull; Drag any module smoothly<br/>
+            &bull; Click <b>Output pin &rarr; Input pin</b> to wire<br/>
+            &bull; Click switches to toggle <b>0 / 1</b><br/>
+            &bull; Click a wire or <b>&times;</b> to remove
+          </div>
+        </aside>
+
+        <!-- Interactive Circuit Stage -->
+        <div class="stage-col">
+          <div id="cycleBanner" class="alert-banner hidden" role="alert"></div>
+          <div id="challengeBar" class="challenge-bar hidden">
+            <span id="challengeText"></span>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <span id="challengeGrade"></span>
+              <button id="btnGradeChallenge" class="action-btn lime">&#10003; Grade My Circuit</button>
+              <button id="btnExitChallenge" class="action-btn">Exit</button>
+            </div>
+          </div>
+
+          <div class="canvas-shell" id="canvasShell">
+            <svg id="wireLayer" class="wire-layer"></svg>
+            <div id="nodeLayer" class="node-layer"></div>
+            <div class="canvas-watermark" id="presetBadge">PRESET: HALF ADDER &middot; Sum = A &oplus; B, Carry = A &middot; B</div>
+          </div>
+
+          <!-- Live Reverse-Compiled Boolean Equations Strip -->
+          <div class="bom-bar" id="eqBar"></div>
+
+          <!-- Live 74xx Hardware BOM & Silicon Telemetry Bar -->
+          <div class="bom-bar" id="bomBar"></div>
+
+          <!-- Live Digital Timing / Oscilloscope Strip -->
+          <div class="scope-panel">
+            <div class="scope-header">
+              <span class="scope-title"><span class="pulse-dot"></span> LIVE LOGIC ANALYZER (TIMING WAVEFORM)</span>
+              <span class="telemetry" id="telemetryBar">NODES: 0 &middot; WIRES: 0 &middot; PROPAGATION: 0.1 ms &middot; STATUS: CLEAN</span>
+            </div>
+            <canvas id="scopeCanvas" height="86"></canvas>
+          </div>
+
+          <!-- Auto-Generated Canvas Truth Table Drawer -->
+          <div id="canvasTruthDrawer" class="truth-drawer hidden">
+            <div class="drawer-header">
+              <h3>&#9889; Live Circuit Truth Table (Auto-Swept from Canvas)</h3>
+              <div class="drawer-actions">
+                <button id="btnExportCanvasCsv" class="action-btn cyan">Export CSV</button>
+                <button id="btnCloseDrawer" class="action-btn">Hide</button>
+              </div>
+            </div>
+            <div id="canvasTruthContent" class="table-wrap"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: BOOLEAN & K-MAP ==================== -->
+    <section id="tab-boolean" class="tab-panel">
+      <div class="bool-top card-box">
+        <div class="input-header">
+          <div>
+            <div class="eyebrow">SHUNTING-YARD RPN ENGINE &middot; NO eval() &middot; 1&ndash;4 VARIABLES (A, B, C, D)</div>
+            <h2>Boolean Expression Parser, Truth Table &amp; Gray-Code K-Map</h2>
+          </div>
+          <button id="btnExportBoolCsv" class="action-btn cyan">Export CSV</button>
+        </div>
+
+        <div class="expr-row">
+          <div class="expr-prefix">Y =</div>
+          <input id="boolInput" type="text" value="(A . B) + (!A . C)" placeholder="Enter expression e.g. (A.B) + !C  or  A XOR B" spellcheck="false" autocomplete="off" />
+          <button id="btnEvalBool" class="action-btn lime big">Evaluate &#9654;</button>
+          <button id="btnSynthesize" class="action-btn cyan big" title="Auto-compile this formula into a live wired gate circuit!">&#9889; Synthesize Circuit</button>
+          <button id="btnSynthesizeNand" class="action-btn big" title="Convert into a 100% IC 7400 Universal NAND-only circuit!">All-NAND (7400)</button>
+        </div>
+
+        <div class="quick-exprs">
+          <span class="bar-label">EXAMPLES:</span>
+          <button class="chip-btn" data-expr="(A . B) + (!A . C)">2:1 MUX &nbsp;(A&middot;B)+(!A&middot;C)</button>
+          <button class="chip-btn" data-expr="A ^ B">Half Adder Sum &nbsp;A^B</button>
+          <button class="chip-btn" data-expr="(A ^ B) ^ C">Full Adder Sum &nbsp;A^B^C</button>
+          <button class="chip-btn" data-expr="!(A . B)">De Morgan 1 &nbsp;!(A&middot;B)</button>
+          <button class="chip-btn" data-expr="A . (B + C)">Smart Alarm &nbsp;A&middot;(B+C)</button>
+          <button class="chip-btn" data-expr="(A ^ B) + (C . D)">4-Var Test &nbsp;(A^B)+(C&middot;D)</button>
+        </div>
+
+        <div id="boolError" class="alert-banner hidden" role="alert"></div>
+      </div>
+
+      <div class="bool-grid">
+        <!-- Left: Truth Table -->
+        <div class="card-box">
+          <div class="card-head">
+            <h3>Complete Truth Table (with Intermediate Steps)</h3>
+            <span id="rowCountBadge" class="mini-badge">8 ROWS</span>
+          </div>
+          <div id="boolTruthTable" class="table-wrap"></div>
+        </div>
+
+        <!-- Right: K-Map + Canonical Forms + Equivalence Checker -->
+        <div class="bool-right">
+          <div class="card-box">
+            <div class="card-head">
+              <h3>Live Gray-Code Karnaugh Map</h3>
+              <span id="kmapVarBadge" class="mini-badge cyan">3-VAR K-MAP</span>
+            </div>
+            <div id="kmapContainer" class="kmap-wrap"></div>
+          </div>
+
+          <div class="card-box">
+            <div class="card-head">
+              <h3>Canonical Forms (SOP &amp; POS)</h3>
+            </div>
+            <div id="canonicalBox" class="canonical-box"></div>
+          </div>
+
+          <div class="card-box">
+            <div class="card-head">
+              <h3>Boolean Equivalence Checker (De Morgan Verifier)</h3>
+            </div>
+            <div class="equiv-inputs">
+              <input id="equivE1" type="text" value="!(A + B)" placeholder="Expression 1" spellcheck="false" />
+              <span class="equiv-vs">vs</span>
+              <input id="equivE2" type="text" value="!A . !B" placeholder="Expression 2" spellcheck="false" />
+              <button id="btnCheckEquiv" class="action-btn yellow">Verify</button>
+            </div>
+            <div id="equivResult" class="equiv-result"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: 74xx IC LAB ==================== -->
+    <section id="tab-iclab" class="tab-panel">
+      <div class="ic-header card-box">
+        <div>
+          <div class="eyebrow">HARDWARE-TO-SOFTWARE LAB BRIDGE &middot; DIP-14 TTL CHIPS</div>
+          <h2>Interactive 74xx Series IC Pinout Inspector</h2>
+        </div>
+        <div class="ic-selector" id="icSelector"></div>
+      </div>
+
+      <div class="ic-grid">
+        <div class="card-box ic-stage">
+          <div id="icChipSvgWrap" class="ic-svg-wrap"></div>
+          <div id="icPinInfo" class="pin-info-bar">Hover or click any pin (1&ndash;14) on the IC chip to inspect its electrical function.</div>
+        </div>
+
+        <div class="ic-details">
+          <div class="card-box" id="icMetaCard"></div>
+          <div class="card-box">
+            <h3>Standard 5V TTL Logic Thresholds</h3>
+            <div class="ttl-meter">
+              <div class="ttl-low">0.0 &ndash; 0.8V<br/><span>LOGIC 0 (LOW)</span></div>
+              <div class="ttl-undef">0.8 &ndash; 2.0V<br/><span>FORBIDDEN</span></div>
+              <div class="ttl-high">2.0 &ndash; 5.0V<br/><span>LOGIC 1 (HIGH)</span></div>
+            </div>
+            <p class="muted-note">Always connect <strong>Pin 14 to +5V VCC</strong> and <strong>Pin 7 to 0V GND</strong> before powering a 74xx breadboard circuit.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: VIVA & QUIZ ==================== -->
+    <section id="tab-quiz" class="tab-panel">
+      <div class="quiz-grid">
+        <div class="card-box">
+          <div class="card-head">
+            <div>
+              <div class="eyebrow">SELF-CHECK ASSESSMENT</div>
+              <h2>BEEE Digital Logic Interactive Quiz</h2>
+            </div>
+            <div id="quizScoreBadge" class="score-pill">Score: 0 / 6</div>
+          </div>
+          <div id="quizList" class="quiz-list"></div>
+          <div style="margin-top:16px; display:flex; gap:12px;">
+            <button id="btnResetQuiz" class="action-btn yellow">Reset Quiz</button>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:16px;">
+          <div class="card-box">
+            <div class="eyebrow">HANDS-ON AUTO-GRADER</div>
+            <h2>Live BEEE Lab Circuit Challenges</h2>
+            <div id="challengeList" class="viva-list"></div>
+          </div>
+          <div class="card-box">
+            <div class="eyebrow">VIVA DEFENSE CHEAT SHEET</div>
+            <h2>Top 6 Expected BEEE Viva Questions</h2>
+            <div id="vivaCards" class="viva-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- TEAM CREDITS MODAL -->
+  <div id="teamModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="teamModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <div class="eyebrow">GALGOTIAS UNIVERSITY &middot; BEEE SOFTWARE PROJECT</div>
+          <h2 id="teamModalTitle">Team- G-(01)_07P1_Sem-(1)_2026-27</h2>
+          <div class="mentor-line">Project Mentor: <strong>Dr. Prabhat Kumar Srivastava</strong></div>
+        </div>
+        <button id="closeTeamModal" class="action-btn">Close &times;</button>
+      </div>
+      <div class="team-grid-modal">
+        <div class="member-card leader"><div class="m-name">Ayush Kumar</div><div class="m-role">Team Leader &amp; Lab CR</div><div class="m-id">26SCSE1010411</div></div>
+        <div class="member-card"><div class="m-name">Tarun Verma</div><div class="m-role">Lead Dev, UI &amp; PDF</div><div class="m-id">26SCSE1010695</div></div>
+        <div class="member-card"><div class="m-name">Ayman Shah Durrany</div><div class="m-role">Boolean Parser Engine</div><div class="m-id">26SCSE1010509</div></div>
+        <div class="member-card"><div class="m-name">Ayush Kumar Soni</div><div class="m-role">Gate Canvas &amp; 74xx ICs</div><div class="m-id">26SCSE1010426</div></div>
+        <div class="member-card"><div class="m-name">Anurag Jha</div><div class="m-role">Worked Proofs &amp; K-Maps</div><div class="m-id">26SCSE1010441</div></div>
+        <div class="member-card"><div class="m-name">Abhinav Pal</div><div class="m-role">QA Testing &amp; Viva Prep</div><div class="m-id">26SCSE1010525</div></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/parser.js"></script>
+  <script src="js/presets.js"></script>
+  <script src="js/canvas.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
